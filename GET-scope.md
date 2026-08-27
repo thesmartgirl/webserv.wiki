@@ -25,3 +25,52 @@ Code | Meaning | When
 should i really check headers for GET? isnt the request line enough?
 
 what do i need to do with the query string?
+
+
+                 TCP
+                  │
+                  ▼
+             poll/accept
+                  │
+                  ▼
+               recv()
+                  │
+                  ▼
+         accumulate request
+                  │
+                  ▼
+          parse HTTP request
+                  │
+                  ▼
+             GET request?
+              /        \
+            NO          YES
+            │            │
+           405           ▼
+                    route matching
+                         │
+                         ▼
+                    path resolve
+                         │
+                  ┌──────┴──────┐
+                  │             │
+                file         directory
+                  │             │
+                  │       index / autoindex
+                  │             │
+                  └──────┬──────┘
+                         ▼
+                  create response
+                         │
+                         ▼
+                    poll(POLLOUT)
+                         │
+                         ▼
+                       send
+                         │
+                         ▼
+                    complete?
+                    /       \
+                  NO         YES
+                  │           │
+             send more     keep/close

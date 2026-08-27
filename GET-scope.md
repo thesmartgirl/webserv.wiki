@@ -20,3 +20,8 @@ Code | Meaning | When
 ** 505 | HTTP Version Not Supported | Unsupported HTTP version
 
 </body></html>
+
+
+should i really check headers for GET? isnt the request line enough?
+
+what do i need to do with the query string?

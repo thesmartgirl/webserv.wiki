@@ -5,7 +5,7 @@ Request line format:
 - example: GET /tmp/text.txt HTTP/1.1
 
 Possible response codes:
-<html><head></head><body>
+
 Code | Meaning | When
 -- | -- | --
 200 | OK | Resource successfully served
@@ -19,7 +19,6 @@ Code | Meaning | When
 ** 501 | Not Implemented | Method/functionality not implemented
 ** 505 | HTTP Version Not Supported | Unsupported HTTP version
 
-</body></html>
 
 
 should i really check headers for GET? isnt the request line enough?
